@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tıkla</title>
+  <style>
+    body {
+      background: #f7f7ff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: "Poppins", sans-serif;
+      text-align: center;
+    }
+
+    #cat {
+      width: 180px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      color: #e63946;
+      font-size: 2rem;
+      margin-bottom: 25px;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      font-size: 1.3rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 10px;
+    }
+
+    #yesBtn {
+      background: #2ecc71;
+      color: white;
+      font-weight: bold;
+    }
+
+    #noBtn {
+      background: #e74c3c;
+      color: white;
+      font-weight: bold;
+      position: relative;
+    }
+      @media (max-width: 600px) {
+      body {
+        padding: 20px;
+        height: auto;
+      }
+      #cat {
+        width: 150px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .btn {
+        font-size: 1.1rem;
+        padding: 12px 20px;
+      }
+      #noBtn {
+        position: absolute;
+      }
+    }
+      /* Cute gradient background */
+    body {
+      background: linear-gradient(135deg, #ffe5ec, #e7f0ff);
+    }
+
+    /* Button hover animation */
+    .btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Floating cat animation */
+    #cat {
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 20px;
+        height: auto;
+      }
+      #cat {
+        width: 150px;
+      }
+      h1 {
+        font-size: 1.6rem;
+      }
+      .btn {
+        font-size: 1.1rem;
+        padding: 12px 20px;
+      }
+      #noBtn {
+        position: absolute;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img id="cat" src="https://media.tenor.com/JfQn4Jz_9i8AAAAi/cat-love.gif" />
+
+  <h1>Benimle çıkar mısın? 💖</h1>
+
+  <div>
+    <button id="yesBtn" class="btn">Evet</button>
+    <button id="noBtn" class="btn">Hayır</button>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+
+      if (!yesBtn || !noBtn) {
+        console.error("Butonlar bulunamadı, DOM yüklenmemiş olabilir.");
+        return;
+      }
+
+      let yesSize = 1;
+
+      noBtn.addEventListener("mouseover", () => {
+        const x = Math.random() * 300 - 150;
+        const y = Math.random() * 300 - 150;
+        noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+        yesSize += 0.3;
+        yesBtn.style.transform = `scale(${yesSize})`;
+
+        });
+
+      noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+      });
+
+      yesBtn.addEventListener("click", () => {
+        document.body.innerHTML = `
+          <h1 style="font-size:3rem; color:#2ecc71;">Yaa! Evet dedin 😻💗</h1>
+        `;
+      });
+    });
+  </script>
+</body>
+</html>
